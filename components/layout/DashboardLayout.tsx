@@ -13,11 +13,11 @@ export default function DashboardLayout({
 
       <Sidebar />
 
-      <div className="flex flex-1 flex-col">
+      <div className="flex flex-1 flex-col overflow-hidden">
 
         <Navbar />
 
-        <main className="flex-1 p-8">
+        <main className="flex-1 overflow-y-auto p-8">
           {children}
         </main>
 

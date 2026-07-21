@@ -1,11 +1,16 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+
 import {
   LayoutDashboard,
   Users,
   GraduationCap,
   Briefcase,
+  UserCheck,
+  FolderKanban,
+  ClipboardList,
   Receipt,
   CreditCard,
   FileText,
@@ -13,92 +18,166 @@ import {
   LogOut,
 } from "lucide-react";
 
-const menus = [
+const menuItems = [
   {
     name: "Dashboard",
-    icon: LayoutDashboard,
     href: "/dashboard",
+    icon: LayoutDashboard,
   },
   {
     name: "Clients",
-    icon: Users,
     href: "/clients",
+    icon: Users,
   },
   {
     name: "College Partners",
-    icon: GraduationCap,
     href: "/college-partners",
+    icon: GraduationCap,
   },
   {
     name: "Workshops",
-    icon: Briefcase,
     href: "/workshops",
+    icon: Briefcase,
+  },
+  {
+    name: "Mentorship Students",
+    href: "/mentorship-students",
+    icon: UserCheck,
+  },
+  {
+    name: "Project Milestones",
+    href: "/project-milestones",
+    icon: FolderKanban,
+  },
+  {
+    name: "Project Updates",
+    href: "/project-updates",
+    icon: ClipboardList,
   },
   {
     name: "Invoices",
-    icon: Receipt,
     href: "/invoices",
+    icon: Receipt,
   },
   {
     name: "Payments",
-    icon: CreditCard,
     href: "/payments",
+    icon: CreditCard,
   },
   {
     name: "Documents",
-    icon: FileText,
     href: "/documents",
+    icon: FileText,
   },
   {
-    name: "Settings",
-    icon: Settings,
+    name: "Company Settings",
     href: "/settings",
+    icon: Settings,
   },
 ];
 
 export default function Sidebar() {
+  const pathname = usePathname();
+
   return (
-    <aside className="flex h-screen w-72 flex-col border-r border-slate-200 bg-white">
+    <aside className="flex h-screen w-80 flex-col border-r border-slate-200 bg-white shadow-xl">
 
-      <div className="border-b p-6">
-        <h1 className="text-3xl font-bold text-blue-700">
-          Fynity
-        </h1>
+      {/* Header */}
 
-        <p className="mt-1 text-sm text-slate-500">
-          Operations Portal
-        </p>
+      <div className="bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-700 p-6">
+
+        <div className="flex items-center gap-4">
+
+          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-2xl font-bold text-blue-700 shadow-lg">
+            FI
+          </div>
+
+          <div>
+
+            <h1 className="text-xl font-bold tracking-wide text-white">
+              Fynity Innovations
+            </h1>
+
+            <p className="mt-1 text-xs text-blue-100">
+              Operations & Client Success Portal
+            </p>
+
+            <span className="mt-2 inline-block rounded-full bg-white/20 px-3 py-1 text-[10px] font-medium text-white">
+              Version 1.0
+            </span>
+
+          </div>
+
+        </div>
+
       </div>
 
-      <nav className="flex-1 space-y-2 p-4">
+      {/* Navigation */}
 
-        {menus.map((item) => {
+      <nav className="flex-1 overflow-y-auto px-5 py-6">
 
-          const Icon = item.icon;
+        <p className="mb-4 text-xs font-bold uppercase tracking-[3px] text-slate-400">
+          Main Menu
+        </p>
 
-          return (
-            <Link
-              key={item.name}
-              href={item.href}
-              className="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-700 transition-all hover:bg-blue-50 hover:text-blue-700"
-            >
-              <Icon size={20} />
+        <div className="space-y-2">
 
-              <span className="font-medium">
-                {item.name}
-              </span>
-            </Link>
-          );
+          {menuItems.map((item) => {
+            const Icon = item.icon;
 
-        })}
+            const active =
+              pathname === item.href ||
+              pathname.startsWith(item.href + "/");
+
+            return (
+              <Link
+                key={item.name}
+                href={item.href}
+                className={`group flex items-center gap-3 rounded-2xl px-4 py-3 transition-all duration-300 ${
+                  active
+                    ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg"
+                    : "text-slate-700 hover:bg-slate-100 hover:text-blue-700"
+                }`}
+              >
+                <Icon
+                  size={20}
+                  className="transition-transform duration-300 group-hover:scale-110"
+                />
+
+                <span className="font-medium">
+                  {item.name}
+                </span>
+              </Link>
+            );
+          })}
+
+        </div>
 
       </nav>
 
-      <div className="border-t p-4">
+      {/* Footer */}
 
-        <button className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-red-600 transition hover:bg-red-50">
+      <div className="border-t bg-slate-50 p-5">
 
-          <LogOut size={20} />
+        <div className="mb-4 rounded-2xl border bg-white p-4">
+
+          <p className="text-xs uppercase tracking-wide text-slate-500">
+            Logged In As
+          </p>
+
+          <h2 className="mt-1 font-semibold text-slate-800">
+            Super Admin
+          </h2>
+
+          <p className="text-xs text-slate-500">
+            Fynity Innovations
+          </p>
+
+        </div>
+
+        <button className="flex w-full items-center justify-center gap-2 rounded-2xl bg-red-500 py-3 font-medium text-white transition-all hover:bg-red-600">
+
+          <LogOut size={18} />
 
           Logout
 
