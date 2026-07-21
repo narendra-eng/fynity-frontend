@@ -1,31 +1,49 @@
-# Frontend Setup
+# Fynity Frontend
 
-Clone frontend repository
+## Prerequisites
+
+- Node.js 18+
+- npm
+
+---
+
+## Clone Repository
 
 ```bash
 git clone https://github.com/narendra-eng/fynity-frontend.git
+cd fynity-frontend
 ```
 
-Go to frontend
+---
 
-```bash
-cd frontend
-```
-
-Install packages
+## Install Dependencies
 
 ```bash
 npm install
 ```
 
-Create `.env.local`
+---
+
+## Create .env.local
+
+Create a file named `.env.local` in the project root.
+
+Example:
 
 ```env
 NEXT_PUBLIC_API_URL=http://localhost:5000/api
 ```
 
-Run frontend
+---
+
+## Run Frontend
 
 ```bash
 npm run dev
+```
+
+Frontend runs at:
+
+```
+http://localhost:3000
 ```
